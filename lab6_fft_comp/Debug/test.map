@@ -1,0 +1,248 @@
+******************************************************************************
+              TMS320C55x Linker PC v4.3.6                      
+******************************************************************************
+>> Linked Wed Mar 26 15:32:08 2025
+
+OUTPUT FILE NAME:   <test.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 00010c3c
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+                        (bytes)   (bytes)    (bytes)   (bytes)
+----------------------  --------  ---------  --------  --------  ----  --------
+  MMR                   00000000   000000c0  00000000  000000c0  RW  
+  DARAM_0               000000c0   00001f40  00000100  00001e40  RW  
+  DARAM_1               00002000   00002000  00000400  00001c00  RW  
+  DARAM_2               00004000   00002000  00000400  00001c00  RW  
+  DARAM_3               00006000   00002000  00000400  00001c00  RW  
+  DARAM                 00008000   00008000  00004490  00003b70  RW  
+  SARAM                 00010000   00040000  00000ca0  0003f360  RW  
+  EMIF_CS0              00050000   007b0000  00000000  007b0000  RW  
+  EMIF_CS2              00800000   00400000  00000000  00400000  RW  
+  EMIF_CS3              00c00000   00200000  00000000  00200000  RW  
+  EMIF_CS4              00e00000   00100000  00000000  00100000  RW  
+  EMIF_CS5              00f00000   000e0000  00000000  000e0000  RW  
+  SAROM_0               00fe0000   00008000  00000000  00008000  R  X
+  SAROM_1               00fe8000   00008000  00000000  00008000  R  X
+  SAROM_2               00ff0000   00008000  00000000  00008000  R  X
+  SAROM_3               00ff8000   00008000  00000000  00008000  R  X
+
+
+SECTION ALLOCATION MAP
+(Addresses surrounded by []'s are displayed for convenience only!)
+
+output                                                          attributes/
+section   page  orgn(bytes) orgn(words) len(bytes) len(words)   input sections
+--------  ----  ----------- ----------- ---------- ----------   --------------
+vectors      0     000000c0  [ 00000060 ] 00000100          *   NOLOAD SECTION
+                   000000c0  [ 00000060 ] 00000100          *   rts55x.lib : vectors.obj (vectors)
+
+cmplxBuf     0   [ 00002000 ]  00001000          *   00000200   UNINITIALIZED
+                 [ 00002000 ]  00001000          *   00000200   main.obj (cmplxBuf)
+
+tmpBuf       0   [ 00004000 ]  00002000          *   00000200   UNINITIALIZED
+                 [ 00004000 ]  00002000          *   00000200   main.obj (tmpBuf)
+
+brBuf        0   [ 00006000 ]  00003000          *   00000200   UNINITIALIZED
+                 [ 00006000 ]  00003000          *   00000200   main.obj (brBuf)
+
+.stack       0   [ 00008000 ]  00004000          *   00001000   UNINITIALIZED
+                 [ 00008000 ]  00004000          *   00001000   --HOLE--
+
+.data        0   [ 00008000 ]  00004000          *   00000000   UNINITIALIZED
+
+.bss         0   [ 0000a000 ]  00005000          *   0000090a   UNINITIALIZED
+                 [ 0000a000 ]  00005000          *   00000901   main.obj (.bss)
+                 [ 0000b202 ]  00005901          *   00000001   --HOLE--
+                 [ 0000b204 ]  00005902          *   00000004   rts55x.lib : _lock.obj (.bss)
+                 [ 0000b20c ]  00005906          *   00000004              : exit.obj (.bss)
+
+.sysstack 
+*            0   [ 0000b214 ]  0000590a          *   00000800   UNINITIALIZED
+                 [ 0000b214 ]  0000590a          *   00000800   --HOLE--
+
+.cinit       0   [ 0000c214 ]  0000610a          *   0000011c   
+                 [ 0000c214 ]  0000610a          *   00000107   main.obj (.cinit)
+                 [ 0000c422 ]  00006211          *   0000000a   rts55x.lib : _lock.obj (.cinit)
+                 [ 0000c436 ]  0000621b          *   0000000a              : exit.obj (.cinit)
+                 [ 0000c44a ]  00006225          *   00000001   --HOLE-- [fill = 0]
+
+.const       0   [ 0000c44c ]  00006226          *   00000022   
+                 [ 0000c44c ]  00006226          *   00000010   main.obj (.const:_$P$T0$1)
+                 [ 0000c46c ]  00006236          *   00000010   main.obj (.const:_$P$T1$2)
+                 [ 0000c48c ]  00006246          *   00000002   main.obj (.const)
+
+.text        0     00010000  [ 00008000 ] 00000ca0          *   
+                   00010000  [ 00008000 ] 0000074b          *   main.obj (.text)
+                   0001074b  [ 000083a5+] 00000259          *   rts55x.lib : addd.obj (.text)
+                   000109a4  [ 000084d2 ] 0000014c          *              : mpyd.obj (.text)
+                   00010af0  [ 00008578 ] 00000076          *              : frcmpyd.obj (.text)
+                   00010b66  [ 000085b3 ] 0000004d          *              : autoinit.obj (.text)
+                   00010bb3  [ 000085d9+] 0000004b          *              : args_main.obj (.text)
+                   00010bfe  [ 000085ff ] 0000003e          *              : exit.obj (.text)
+                   00010c3c  [ 0000861e ] 00000034          *              : boot.obj (.text)
+                   00010c70  [ 00008638 ] 00000014          *              : subd.obj (.text)
+                   00010c84  [ 00008642 ] 00000012          *              : _lock.obj (.text)
+                   00010c96  [ 0000864b ] 00000007          *              : exit.obj (.text:CIO_breakpoint)
+                   00010c9d  [ 0000864e+] 00000002          *              : vectors.obj (.text)
+                   00010c9f  [ 0000864f ] 00000001          *   --HOLE-- [fill = 20]
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+abs. value/
+byte addr   word addr   name
+---------   ---------   ----
+00000002                $TI_capability$C5500$CallingConvention
+00000002                $TI_capability$C5500$MemoryModel
+00000001                $TI_capability_requires_rev3
+            00005000    .bss
+            00004000    .data
+00010000                .text
+00010c97                C$$EXIT
+000000c0                _Reset
+            00005000    __STACK_END
+00002000                __STACK_SIZE
+00001000                __SYSSTACK_SIZE
+ffffffff                ___binit__
+            00005000    ___bss__
+ffffffff                ___c_args__
+            0000610a    ___cinit__
+            00004000    ___data__
+            00004000    ___edata__
+            0000590a    ___end__
+00010ca0                ___etext__
+ffffffff                ___pinit__
+00010000                ___text__
+0001074b                __addd
+00010bb3                __args_main
+            00005906    __cleanup_ptr
+            00005908    __dtors_ptr
+00010af0                __frcmpyd
+            00005902    __lock
+000109a4                __mpyd
+00010c94                __nop
+00010c8c                __register_lock
+00010c84                __register_unlock
+            00004000    __stack
+00010c70                __subd
+            0000590a    __sysstack
+            00005904    __unlock
+00010c96                _abort
+00010b66                _auto_init
+00010000                _bitrev_of
+            00003000    _bitreversed_buffer
+000100e3                _butterfly
+00010c3c                _c_int00
+            00001000    _complex_buffer
+0001005c                _complex_multiply
+00010521                _do_fft
+0001062d                _do_ifft
+00010bfe                _exit
+00ff7a56                _hwafft_1024pts
+00ff73cd                _hwafft_128pts
+00ff6dd9                _hwafft_16pts
+00ff75de                _hwafft_256pts
+00ff6f2f                _hwafft_32pts
+00ff77dc                _hwafft_512pts
+00ff7238                _hwafft_64pts
+00ff6cea                _hwafft_8pts
+00ff6cd6                _hwafft_br
+            00005800    _imagpart_fft
+00010504                _main
+            00005700    _realpart_fft
+            00005900    _scale
+00010150                _sw_fft
+            00002000    _temporary_buffer
+            00005000    _x
+            00005100    _x_sw
+            00005500    _y_sw_imag
+            00005300    _y_sw_real
+ffffffff                binit
+            0000610a    cinit
+            00004000    edata
+            0000590a    end
+00010ca0                etext
+ffffffff                pinit
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+abs. value/
+byte addr   word addr   name
+---------   ---------   ----
+00000001                $TI_capability_requires_rev3
+00000002                $TI_capability$C5500$CallingConvention
+00000002                $TI_capability$C5500$MemoryModel
+000000c0                _Reset
+00001000                __SYSSTACK_SIZE
+00002000                __STACK_SIZE
+            00001000    _complex_buffer
+            00002000    _temporary_buffer
+            00003000    _bitreversed_buffer
+            00004000    .data
+            00004000    ___data__
+            00004000    ___edata__
+            00004000    __stack
+            00004000    edata
+            00005000    .bss
+            00005000    __STACK_END
+            00005000    ___bss__
+            00005000    _x
+            00005100    _x_sw
+            00005300    _y_sw_real
+            00005500    _y_sw_imag
+            00005700    _realpart_fft
+            00005800    _imagpart_fft
+            00005900    _scale
+            00005902    __lock
+            00005904    __unlock
+            00005906    __cleanup_ptr
+            00005908    __dtors_ptr
+            0000590a    ___end__
+            0000590a    __sysstack
+            0000590a    end
+            0000610a    ___cinit__
+            0000610a    cinit
+00010000                .text
+00010000                ___text__
+00010000                _bitrev_of
+0001005c                _complex_multiply
+000100e3                _butterfly
+00010150                _sw_fft
+00010504                _main
+00010521                _do_fft
+0001062d                _do_ifft
+0001074b                __addd
+000109a4                __mpyd
+00010af0                __frcmpyd
+00010b66                _auto_init
+00010bb3                __args_main
+00010bfe                _exit
+00010c3c                _c_int00
+00010c70                __subd
+00010c84                __register_unlock
+00010c8c                __register_lock
+00010c94                __nop
+00010c96                _abort
+00010c97                C$$EXIT
+00010ca0                ___etext__
+00010ca0                etext
+00ff6cd6                _hwafft_br
+00ff6cea                _hwafft_8pts
+00ff6dd9                _hwafft_16pts
+00ff6f2f                _hwafft_32pts
+00ff7238                _hwafft_64pts
+00ff73cd                _hwafft_128pts
+00ff75de                _hwafft_256pts
+00ff77dc                _hwafft_512pts
+00ff7a56                _hwafft_1024pts
+ffffffff                ___binit__
+ffffffff                ___c_args__
+ffffffff                ___pinit__
+ffffffff                binit
+ffffffff                pinit
+
+[71 symbols]
